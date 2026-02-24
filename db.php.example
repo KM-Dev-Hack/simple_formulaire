@@ -1,0 +1,13 @@
+<?php
+// Modèle de connexion - À copier vers db.php et à remplir
+$host = 'localhost';
+$dbname = 'NOM_DE_VOTRE_BASE';
+$user = 'VOTRE_UTILISATEUR';
+$pass = 'VOTRE_MOT_DE_PASSE';
+
+try {
+    $dbco = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $pass);
+    $dbco->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Échec de connexion : " . $e->getMessage());
+}
